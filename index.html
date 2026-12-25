@@ -3,102 +3,168 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>$HIFT LIFE · Utilidade Pública</title>
+  <title>$HIFT LIFE — Utilidade Pública</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-  font-family: "Plus Jakarta Sans", Arial, sans-serif;
-  background:
-    radial-gradient(circle at 50% 8%, rgba(212, 175, 55, 0.14), transparent 36%),
-    radial-gradient(circle at 18% 72%, rgba(56, 110, 210, 0.18), transparent 45%),
-    linear-gradient(160deg, #070b16 0%, #101932 52%, #0b1020 100%);
-  background-attachment: fixed;
-  color: #e6e8f0;
-  min-height: 100vh;
-  padding: 40px 18px 64px;
-}
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(circle at 50% 25%, #000 20%, transparent 82%);
-}
-    .container { max-width: 720px; margin: 0 auto; }
-    .hero { text-align: center; padding: 28px 16px; }
-   .hero-emblema {
-  width: 148px;
-  height: 148px;
-  border-radius: 999px;
-  object-fit: cover;
-  display: block;
-  margin: 0 auto 22px;
-  border: none;
-  box-shadow: none;
-}
+    body {
+      font-family: "Plus Jakarta Sans", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 50% 8%, rgba(212, 175, 55, 0.14), transparent 36%),
+        radial-gradient(circle at 18% 72%, rgba(56, 110, 210, 0.18), transparent 45%),
+        linear-gradient(160deg, #070b16 0%, #101932 52%, #0b1020 100%);
+      background-attachment: fixed;
+      color: #e6e8f0;
+      min-height: 100vh;
+      padding: 40px 18px 64px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 50% 25%, #000 20%, transparent 82%);
+    }
+
+    .container { max-width: 760px; margin: 0 auto; }
+    .hero { text-align: center; padding: 28px 16px 12px; }
+
+    .hero-emblema {
+      width: 148px;
+      height: 148px;
+      border-radius: 999px;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 22px;
+      border: none;
+      box-shadow: none;
+    }
+
     .badge {
-      display: inline-block; font-size: 0.75rem; letter-spacing: 0.16em;
-      text-transform: uppercase; color: #e5c158;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f0d67d;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(240, 214, 125, 0.35);
+      margin-bottom: 12px;
     }
-    h1 { font-size: 2.5rem; letter-spacing: 0.06em; color: #fff; margin-bottom: 12px; }
-    .proposito { font-size: 1rem; line-height: 1.65; color: #b8bfd4; max-width: 580px; margin: 0 auto; }
-    .intro-box {
-      margin: 24px 0 36px; background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; overflow: hidden;
+
+    h1 { font-size: 2.1rem; color: #ffffff; margin-bottom: 10px; }
+
+    .proposito {
+      color: #cfd4e6;
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 580px;
+      margin: 0 auto;
     }
+
+    .intro-box, .card, .secao-ebooks, .cta-final {
+      background: rgba(16, 25, 50, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-top: 22px;
+      backdrop-filter: blur(8px);
+    }
+
     .intro-toggle {
-      width: 100%; background: rgba(255,255,255,0.03); border: 0; color: #fff;
-      padding: 18px 22px; display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; cursor: pointer; text-align: left; font-family: inherit;
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #f0d67d;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
     }
-    .intro-toggle:hover { background: rgba(255,255,255,0.07); }
-    .intro-title { display: block; font-weight: 700; font-size: 1rem; margin-bottom: 2px; }
-    .intro-sub { display: block; font-size: 0.85rem; color: #9fa7be; }
-    .intro-icon {
-      flex-shrink: 0; width: 30px; height: 30px; border-radius: 999px;
-      border: 1px solid rgba(212,175,55,0.45); color: #e5c158;
-      display: grid; place-items: center; font-size: 1rem;
+
+    .intro-seta { font-size: 1.4rem; line-height: 1; }
+
+    .intro-conteudo {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
-    .intro-content { padding: 0 22px 24px; border-top: 1px solid rgba(255,255,255,0.08); }
-    .intro-content p { margin-top: 16px; font-size: 0.96rem; line-height: 1.75; color: #d6dbe9; }
-    .intro-heading {
-      margin-top: 24px; font-size: 0.82rem; letter-spacing: 0.14em;
-      text-transform: uppercase; color: #e5c158; font-weight: 700;
+
+    .card h2, .secao-ebooks h2 { font-size: 1.25rem; color: #f0d67d; margin-bottom: 12px; }
+    .card p + p, .intro-conteudo p + p { margin-top: 12px; }
+    .card p, .intro-conteudo p, .subtitulo-secao { line-height: 1.65; color: #d8dceb; font-size: 0.96rem; }
+    .subtitulo-secao { margin-bottom: 18px; }
+
+    .ebook-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .ebook-card { background: rgba(11, 16, 32, 0.65); border: 1px solid rgba(212, 175, 55, 0.18); border-radius: 12px; padding: 18px; }
+    .ebook-destaque { border-style: dashed; border-color: rgba(240, 214, 125, 0.4); }
+    .ebook-tag { display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #f0d67d; margin-bottom: 8px; font-weight: 600; }
+    .ebook-card h3 { font-size: 1.05rem; color: #ffffff; margin-bottom: 10px; }
+    .ebook-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; line-height: 1.5; color: #cfd4e6; }
+    .ebook-card p { font-size: 0.9rem; line-height: 1.55; color: #cfd4e6; }
+
+    .aviso-colaboracao {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-left: 3px solid #f0d67d;
+      background: rgba(240, 214, 125, 0.08);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #e6e8f0;
     }
-    .section-label {
-      text-align: center; font-size: 0.85rem; letter-spacing: 0.18em;
-      text-transform: uppercase; color: #9fa7be; margin-bottom: 16px;
-    }
-    .card {
-      background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.25);
-      border-radius: 14px; padding: 26px 24px; display: flex; flex-direction: column; gap: 18px;
-    }
-    .tag {
-      display: inline-block; font-size: 0.74rem; text-transform: uppercase;
-      letter-spacing: 0.1em; color: #e5c158; background: rgba(212,175,55,0.12);
-      border: 1px solid rgba(212,175,55,0.3); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
-    }
-    .card h2 { font-size: 1.35rem; color: #fff; margin-bottom: 8px; }
-    .card p { font-size: 0.95rem; line-height: 1.65; color: #c2c8dc; }
+
+    .cta-final { text-align: center; padding: 28px 22px; }
+    .cta-frase { font-size: 1.08rem; font-weight: 600; color: #ffffff; max-width: 520px; margin: 0 auto 18px; line-height: 1.5; }
+
     .btn-comunidade {
-      display: block; width: 100%; text-align: center; padding: 15px 20px;
-      border-radius: 10px; font-weight: 700; font-size: 1rem; text-decoration: none;
-      background: linear-gradient(135deg, #f0d67d, #c59b27); color: #0b1020;
-      box-shadow: 0 10px 26px rgba(212,175,55,0.32);
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      background: linear-gradient(135deg, #f0d67d, #c59b27);
+      color: #0b1020;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.32);
     }
-    .btn-comunidade:hover { filter: brightness(1.06); }
+
+    .btn-comunidade:hover { filter: brightness(1.06); transform: translateY(-2px); }
+    .intro-box, .card, .secao-ebooks, .cta-final, .ebook-card, .btn-comunidade {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .ebook-card:hover { transform: translateY(-3px); border-color: rgba(240, 214, 125, 0.45); }
+
+    @keyframes fadeUpSuave {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero, .intro-box, .card, .secao-ebooks, .cta-final { animation: fadeUpSuave 0.55s ease-out both; }
     footer { text-align: center; margin-top: 26px; font-size: 0.85rem; color: #8f97b0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero, .intro-box, .card, .secao-ebooks, .cta-final, .ebook-card, .btn-comunidade, .intro-conteudo {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -107,79 +173,95 @@ body::before {
       <img src="emblemadourado.png" alt="Emblema $HIFT LIFE" class="hero-emblema" />
       <span class="badge">Public Service</span>
       <h1>$HIFT LIFE</h1>
-      <p class="proposito">
-        Um espaço de utilidade pública dedicado a criar ferramentas práticas, simples e diretas para ajudar na tua organização, foco e evolução pessoal.
-      </p>
+      <p class="proposito">Um espaço de utilidade pública dedicado a criar ferramentas práticas, simples e diretas para problemas reais.</p>
     </header>
 
-    <section class="intro-box" aria-label="Introdução ao projeto">
-      <button type="button" class="intro-toggle" id="introToggle" aria-expanded="true" aria-controls="introContent">
-        <span>
-          <span class="intro-title">Introdução ao projeto $HIFT LIFE</span>
-          <span class="intro-sub">A minha história, o propósito e o que estamos a construir · Clica para recolher/ler</span>
-        </span>
-        <span class="intro-icon" id="introIcon">−</span>
+    <section class="intro-box" aria-label="Sobre mim">
+      <button type="button" class="intro-toggle" id="introToggle" aria-expanded="false" aria-controls="introContent">
+        <span>Sobre mim — a história por trás do $HIFT LIFE</span>
+        <span class="intro-seta" aria-hidden="true">+</span>
       </button>
-
-      <div class="intro-content" id="introContent">
-        <p>
-          Olá a todos que estão a ler isto, prefiro não citar o meu nome, porque não sou alguém especial, nem mais nem menos que ninguém. Sou uma pessoa exatamente igual a ti, de carne e osso, e com mil preocupações na mente.
-        </p>
-        <p>
-          Quero começar por te dar um contexto sobre a minha história e principalmente, como tudo começou:
-        </p>
-        <p>
-          Sou estudante, trabalho e tenho muitas ideias sobre o que quero ser e fazer – mas sinto-me completamente estagnada e sei que não sou a única a sentir-me assim. Sei que, o que não me leva para a frente, foi o facto de, durante todos os anos da minha vida, preferir a felicidade dos que me rodeavam à minha própria. E não me interpretes mal, pessoas boas como nós, empáticas e compreensivas, não devem deixar de ser assim e tornarem-se más e fechadas, apenas temos que aprender a colocar limites. Pois enquanto nos preocupamos em resolver os problemas dos outros, esquecemo-nos dos nossos próprios sonhos e vontades.
-        </p>
-        <p>
-          Vou partilhar algumas das minhas experiências, não para me colocar como vítima ou “coitadinha”, mas para te fazer sentir acolhido e compreendido: desde criança procurei aceitação, mentia sobre a minha vida para as pessoas me acharem mais fixe e gostarem de mim. Dava o pouco dinheiro que os meus pais me davam para o almoço da escola, para sair da escola às escondidas para comprar um saco cheio de gomas e distribuir pelos meus colegas todos- muitas vezes olhando para o saco no final, e só sobrar uma para mim. Prescindia do meu tempo e das minhas atividades favoritas, para acompanhar um amigo nas atividades dele, muitas vezes ficando aborrecida e não gostando do que estava a fazer, mas estava lá, não porque queria simplesmente estar lá, mas porque queria que a pessoa gostasse de mim. Tudo isto porque achava que ser escolhida por alguém, exigia apagar a pessoa que realmente era. E, apesar de todos os meus esforços, no fim, olhei para mim, e já não me reconhecia, e grande parte das pessoas que tentei agradar, já não estavam lá. Não porque falhei, mas porque fui perdendo a minha identidade. Em vez de ser vista como a pessoa que sou, fui sendo vista como uma utilidade, como um refugio temporário para acolher toda a gente, mesmo aqueles que não mereciam o meu tempo nem o meu carinho e atenção. E hoje em dia, o que mais é valorizado, falo por experiência própria, é a autenticidade: é nós sermos exatos com o que queremos e gostamos, com o que não queremos e não aceitamos. Uma pessoa respeita-nos com mais facilidade por colocarmos limites do que se estivermos dispostos a fazer tudo que elas querem. Tive que vivenciar muito para chegar a este pensamento, e mesmo assim continuo a aprender todos os dias e ainda a lidar com as consequências de todos estes anos a esquecer-me de mim mesma.
-        </p>
-        <p>
-          Dito isto, criei o projeto $HIFT LIFE para ajudar, acima de tudo, a mudar os nossos pensamentos e a maneira como vemos o mundo que nos rodeia, ao mesmo tempo que alcançamos os nossos sonhos em conjunto. Vamos, finalmente, colocarmo-nos a nós mesmos e aos nossos sonhos em primeiro lugar!!!
-        </p>
-
-        <h2 class="intro-heading">O que vais encontrar aqui</h2>
-        <p>
-          Um espaço exclusivamente dedicado à criação de ferramentas on-line para a resolução de problemas reais relatados por vocês. E, mais importante, irás acompanhar o desenvolvimento, não do meu, mas do nosso grande projeto: o desenvolvimento de e-books que mais tarde poderão se tornar em livros reais, sobre o ser humano, o seu funcionamento, a sua compreensão e a sua vida – abordando temas como, a mente humana, a estética física e longevidade, finanças e património e, no final, para acompanharmos os tempos de hoje em dia, um e-book que fale de negócios digitais, que irá refletir o sucesso da nossa interação.
-        </p>
-        <p>
-          Neste site está disponibilizado um grupo de Telegram, criado por mim para nós, para expormos as nossas ideias, os nossos sentimentos e as nossas vontades, sem medos e julgamentos. Um espaço para sermos ouvidos e compreendidos, para nos conhecermos melhor a nós mesmos e para não nos sentirmos sozinhos -- porque, na verdade, as nossas experiências nunca são individuais. Não tenhas medo nem hesites, é gratuito! Anda expor os teus pensamentos e problemas.
-        </p>
+      <div class="intro-conteudo" id="introContent" hidden>
+        <p>Olá e saudações para ti que estás a ler isto. Prefiro não dizer o meu nome porque não sou mais nem menos que ninguém — sou uma pessoa igual a ti, com mil preocupações na cabeça. Sou estudante, trabalho e tenho muitas ideias, mas durante muito tempo senti-me estagnada por medo de não saber por onde começar, e sei que não sou a única a sentir-me assim.</p>
+        <p>O que mais me travou foi colocar sempre a felicidade e as preocupações de quem me rodeava à frente das minhas. Ser empática e compreensiva não é defeito, mas sem limites acabamos por esquecer os nossos próprios sonhos e problemas. Desde criança procurei aceitação, mentia para parecer mais fixe, gastava os meus tostões para o almoço da escola para comprar gomas e distribuir por toda a gente (muitas vezes ficando só com uma para mim) e abdicava do meu tempo só para acompanhar quem nem sempre ficava por mim. Achei que ser escolhida exigia apagar-me, e acabei tratada como utilidade em vez de pessoa. Hoje sei que o respeito nasce da autenticidade e dos limites — não precisas de te apagar, nem de esquecer os teus objetivos para seres aceite. Pelo contrário, acabas por ser mais valorizado se o fizeres.</p>
+        <p><strong>Foi por isso que criei o $HIFT LIFE:</strong> para mudarmos juntos a forma como pensamos e nos vemos. Vamos, finalmente, colocarmo-nos a nós mesmos e aos nossos sonhos em primeiro lugar.</p>
       </div>
     </section>
 
-    <section aria-label="Objetivo">
-      <p class="section-label">Objetivo</p>
-      <div class="card">
-        <div>
-          <span class="tag">Construído convosco</span>
-          <h2>Ferramentas sob pedido</h2>
-          <p>
-            Ainda não criámos ferramentas no vazio. Diz-nos no Telegram o que te trava no dia a dia e nós desenhamos soluções práticas para esses problemas.
-          </p>
-        </div>
-        <a class="btn-comunidade" href="https://t.me/+wgTKQ-Jp61FmMTU0" target="_blank" rel="noopener">
-          Garante o teu lugar na comunidade
-        </a>
+    <section class="card">
+      <h2>O propósito do projeto</h2>
+      <p>Aqui vais encontrar um espaço exclusivamente dedicado à criação de ferramentas online para a resolução de problemas relatados por ti — e mais importante, irás fazer parte de um projeto em crescimento, que se irá tornar, não só meu, mas nosso: a criação de 4 e-books sobre a mente humana, estética e longevidade, finanças e património, e por fim negócios online, refletindo o sucesso da nossa interação.</p>
+      <p>Neste site disponibilizo o nosso grupo gratuito no Telegram, criado por mim para nós, para desabafarmos o que nos impede de alcançar os nossos objetivos e partilharmos sem medo nem julgamentos os nossos problemas, porque as nossas experiências nunca são individuais.</p>
+    </section>
+
+    <section class="secao-ebooks">
+      <h2>O nosso roteiro de e-books</h2>
+      <p class="subtitulo-secao">Estamos a construir isto em conjunto. Eis os temas que já estão planeados:</p>
+
+      <div class="ebook-grid">
+        <article class="ebook-card">
+          <span class="ebook-tag">E-book 1 • Em preparação</span>
+          <h3>A Mente: Biologia e Psicologia</h3>
+          <ul>
+            <li><strong>Saúde mental:</strong> biologia da mente, autorregulação e quando procurar ajuda.</li>
+            <li><strong>Motivação e ação:</strong> dopamina, ambiente, disciplina e armadilhas das redes sociais.</li>
+            <li><strong>Relações e limites:</strong> contágio social, comunicação assertiva e dizer "não".</li>
+          </ul>
+        </article>
+
+        <article class="ebook-card">
+          <span class="ebook-tag">E-book 2 • Em preparação</span>
+          <h3>Estética e Longevidade</h3>
+          <ul>
+            <li><strong>Biologia interna:</strong> sono, hidratação, alimentação e saúde dos órgãos vitais.</li>
+            <li><strong>Treino e corpo:</strong> biotipos, conexão mente-músculo e movimento sem tempo.</li>
+            <li><strong>Cuidados pessoais:</strong> rotina prática, glow-up, dermatologia e apresentação.</li>
+          </ul>
+        </article>
+
+        <article class="ebook-card">
+          <span class="ebook-tag">E-book 3 • Em preparação</span>
+          <h3>Finanças e Património</h3>
+          <ul>
+            <li><strong>Base financeira:</strong> cortar desperdícios, orçamento e pagar-te a ti próprio primeiro.</li>
+            <li><strong>Segurança e futuro:</strong> fundo de emergência, juros compostos e movimento FIRE.</li>
+            <li><strong>Investimento passivo:</strong> ETFs, indexação global (DCA) e o valor do conhecimento.</li>
+          </ul>
+        </article>
+
+        <article class="ebook-card ebook-destaque">
+          <span class="ebook-tag">E-book 4 • Em reflexão</span>
+          <h3>Negócios Digitais</h3>
+          <p>Ainda em aberto para refletir o caminho real da nossa comunidade. Vamos desenhar este volume juntos com base no que realmente funciona hoje em dia.</p>
+        </article>
+      </div>
+
+      <div class="aviso-colaboracao">
+        <strong>Precisamos da tua ajuda:</strong> achas que falta algum tema importante nestes e-books? Que problema ou dúvida gostarias de ver abordado? Diz-nos no grupo!
       </div>
     </section>
 
-    <footer>
-      $HIFT LIFE — Acesso gratuito e direto à comunidade
-    </footer>
+    <section class="cta-final">
+      <p class="cta-frase">Não tenhas medo nem hesites em partilhar os teus pensamentos e ideias connosco. Iremos resolvê-los em conjunto!</p>
+      <a href="https://t.me/+wgTKQ-Jp61FmMTU0" target="_blank" rel="noopener" class="btn-comunidade">Entrar no grupo do Telegram</a>
+    </section>
+
+    <footer>$HIFT LIFE — Comunidade & Ferramentas</footer>
   </main>
 
   <script>
-    const toggle = document.getElementById("introToggle");
-    const content = document.getElementById("introContent");
-    const icon = document.getElementById("introIcon");
+    const introToggle = document.getElementById("introToggle");
+    const introContent = document.getElementById("introContent");
+    const introSeta = introToggle ? introToggle.querySelector(".intro-seta") : null;
 
-    toggle.addEventListener("click", () => {
-      const isOpen = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!isOpen));
-      content.style.display = isOpen ? "none" : "block";
-      icon.textContent = isOpen ? "+" : "−";
-    });
+    if (introToggle && introContent) {
+      introToggle.addEventListener("click", () => {
+        const aberto = introToggle.getAttribute("aria-expanded") === "true";
+        introToggle.setAttribute("aria-expanded", String(!aberto));
+        introContent.hidden = aberto;
+        if (introSeta) introSeta.textContent = aberto ? "+" : "−";
+      });
+    }
   </script>
 </body>
 </html>
