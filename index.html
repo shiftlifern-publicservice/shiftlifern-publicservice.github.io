@@ -5,13 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SHIFT LIFE</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 720px; margin: 48px auto; padding: 0 20px; line-height: 1.5; }
-    .btn { display: inline-block; padding: 12px 20px; background: #111; color: #fff; text-decoration: none; border-radius: 6px; margin-top: 12px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #0d0d10 0%, #1a1b24 100%);
+      color: #f4f4f6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 48px 32px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    h1 {
+      font-size: 2.1rem;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+    .subtitulo {
+      font-size: 1rem;
+      color: #a8abb8;
+      line-height: 1.5;
+      margin-bottom: 32px;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 15px 24px;
+      background: #229ED9;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 12px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover {
+      background: #1b8bc0;
+      transform: translateY(-2px);
+    }
+    .rodape {
+      margin-top: 24px;
+      font-size: 0.78rem;
+      color: #6b6e7b;
+    }
   </style>
 </head>
 <body>
-  <h1>SHIFT LIFE</h1>
-  <p>Apresentação, catálogo ou links diretos.</p>
-  <a class="btn" href="https://t.me/+1dJvrPDOs3E2OTE0">Entrar no Telegram</a>
+  <div class="card">
+    <h1>SHIFT LIFE</h1>
+    <p class="subtitulo">Junta-te à nossa comunidade no Telegram para acompanhares tudo em primeira mão.</p>
+    <a class="btn" href="https://t.me/+1dJvrPDOs3E2OTE0">Entrar no Telegram</a>
+    <p class="rodape">Acesso gratuito e direto</p>
+  </div>
 </body>
 </html>
