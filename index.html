@@ -10,12 +10,29 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: "Plus Jakarta Sans", Arial, sans-serif;
-      background: linear-gradient(135deg, #0b1020 0%, #171923 100%);
-      color: #e6e8f0;
-      min-height: 100vh;
-      padding: 40px 18px 64px;
-    }
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 50% 8%, rgba(212, 175, 55, 0.14), transparent 36%),
+    radial-gradient(circle at 18% 72%, rgba(56, 110, 210, 0.18), transparent 45%),
+    linear-gradient(160deg, #070b16 0%, #101932 52%, #0b1020 100%);
+  background-attachment: fixed;
+  color: #e6e8f0;
+  min-height: 100vh;
+  padding: 40px 18px 64px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 50% 25%, #000 20%, transparent 82%);
+}
     .container { max-width: 720px; margin: 0 auto; }
     .hero { text-align: center; padding: 28px 16px; }
    .hero-emblema {
