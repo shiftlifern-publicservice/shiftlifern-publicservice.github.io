@@ -8,166 +8,249 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      font-family: "Plus Jakarta Sans", Arial, sans-serif;
-      background:
-        radial-gradient(circle at 50% 8%, rgba(212, 175, 55, 0.14), transparent 36%),
-        radial-gradient(circle at 18% 72%, rgba(56, 110, 210, 0.18), transparent 45%),
-        linear-gradient(160deg, #070b16 0%, #101932 52%, #0b1020 100%);
-      background-attachment: fixed;
-      color: #e6e8f0;
-      min-height: 100vh;
-      padding: 40px 18px 64px;
-    }
+body {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 50% 6%, rgba(240, 214, 125, 0.16), transparent 38%),
+    radial-gradient(circle at 82% 18%, rgba(212, 175, 55, 0.10), transparent 34%),
+    linear-gradient(165deg, #060912 0%, #0c1324 55%, #070a14 100%);
+  background-attachment: fixed;
+  color: #e6e8f0;
+  min-height: 100vh;
+  padding: 40px 18px 64px;
+  position: relative;
+  overflow-x: hidden;
+}
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(circle at 50% 25%, #000 20%, transparent 82%);
-    }
+.bg-ondas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+}
 
-    .container { max-width: 760px; margin: 0 auto; }
-    .hero { text-align: center; padding: 28px 16px 12px; }
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+}
 
-    .hero-emblema {
-      width: 148px;
-      height: 148px;
-      border-radius: 999px;
-      object-fit: cover;
-      display: block;
-      margin: 0 auto 22px;
-      border: none;
-      box-shadow: none;
-    }
+.hero { text-align: center; padding: 28px 16px 12px; }
 
-    .badge {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #f0d67d;
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid rgba(240, 214, 125, 0.35);
-      margin-bottom: 12px;
-    }
+.hero-emblema {
+  width: 148px;
+  height: 148px;
+  border-radius: 999px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 22px;
+  border: none;
+  box-shadow: none;
+}
 
-    h1 { font-size: 2.1rem; color: #ffffff; margin-bottom: 10px; }
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f0d67d;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(240, 214, 125, 0.35);
+  margin-bottom: 12px;
+}
 
-    .proposito {
-      color: #cfd4e6;
-      font-size: 1rem;
-      line-height: 1.6;
-      max-width: 580px;
-      margin: 0 auto;
-    }
+h1 { font-size: 2.1rem; color: #ffffff; margin-bottom: 10px; }
 
-    .intro-box, .card, .secao-ebooks, .cta-final {
-      background: rgba(16, 25, 50, 0.58);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 22px 24px;
-      margin-top: 22px;
-      backdrop-filter: blur(8px);
-    }
+.proposito {
+  color: #cfd4e6;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 580px;
+  margin: 0 auto;
+}
 
-    .intro-toggle {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: #f0d67d;
-      font-family: inherit;
-      font-size: 1.05rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-      text-align: left;
-    }
+.intro-box, .card, .secao-ebooks, .cta-final {
+  background: rgba(11, 16, 30, 0.76);
+  border: 1px solid rgba(240, 214, 125, 0.18);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-top: 22px;
+  backdrop-filter: blur(10px);
+}
 
-    .intro-seta { font-size: 1.4rem; line-height: 1; }
+.intro-toggle {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #f0d67d;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+}
 
-    .intro-conteudo {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
+.intro-seta { font-size: 1.4rem; line-height: 1; }
 
-    .card h2, .secao-ebooks h2 { font-size: 1.25rem; color: #f0d67d; margin-bottom: 12px; }
-    .card p + p, .intro-conteudo p + p { margin-top: 12px; }
-    .card p, .intro-conteudo p, .subtitulo-secao { line-height: 1.65; color: #d8dceb; font-size: 0.96rem; }
-    .subtitulo-secao { margin-bottom: 18px; }
+.intro-conteudo {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(240, 214, 125, 0.14);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
 
-    .ebook-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .ebook-card { background: rgba(11, 16, 32, 0.65); border: 1px solid rgba(212, 175, 55, 0.18); border-radius: 12px; padding: 18px; }
-    .ebook-destaque { border-style: dashed; border-color: rgba(240, 214, 125, 0.4); }
-    .ebook-tag { display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #f0d67d; margin-bottom: 8px; font-weight: 600; }
-    .ebook-card h3 { font-size: 1.05rem; color: #ffffff; margin-bottom: 10px; }
-    .ebook-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; line-height: 1.5; color: #cfd4e6; }
-    .ebook-card p { font-size: 0.9rem; line-height: 1.55; color: #cfd4e6; }
+.card h2, .secao-ebooks h2 { font-size: 1.25rem; color: #f0d67d; margin-bottom: 12px; }
+.card p + p, .intro-conteudo p + p { margin-top: 12px; }
+.card p, .intro-conteudo p, .subtitulo-secao { line-height: 1.65; color: #d8dceb; font-size: 0.96rem; }
+.subtitulo-secao { margin-bottom: 18px; }
 
-    .aviso-colaboracao {
-      margin-top: 18px;
-      padding: 14px 16px;
-      border-left: 3px solid #f0d67d;
-      background: rgba(240, 214, 125, 0.08);
-      border-radius: 0 10px 10px 0;
-      font-size: 0.92rem;
-      line-height: 1.55;
-      color: #e6e8f0;
-    }
+.ebook-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 
-    .cta-final { text-align: center; padding: 28px 22px; }
-    .cta-frase { font-size: 1.08rem; font-weight: 600; color: #ffffff; max-width: 520px; margin: 0 auto 18px; line-height: 1.5; }
+.ebook-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(14, 20, 38, 0.84);
+  border: 1px solid rgba(240, 214, 125, 0.24);
+  border-radius: 12px;
+  padding: 18px 54px 18px 18px;
+}
 
-    .btn-comunidade {
-      display: inline-block;
-      padding: 13px 26px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.98rem;
-      text-decoration: none;
-      background: linear-gradient(135deg, #f0d67d, #c59b27);
-      color: #0b1020;
-      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.32);
-    }
+.ebook-destaque {
+  border-style: dashed;
+  border-color: rgba(240, 214, 125, 0.45);
+}
 
-    .btn-comunidade:hover { filter: brightness(1.06); transform: translateY(-2px); }
-    .intro-box, .card, .secao-ebooks, .cta-final, .ebook-card, .btn-comunidade {
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
-    }
-    .ebook-card:hover { transform: translateY(-3px); border-color: rgba(240, 214, 125, 0.45); }
+.ebook-num {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  min-width: 34px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0b1020;
+  background: linear-gradient(135deg, #f3dc8c, #c69a28);
+}
 
-    @keyframes fadeUpSuave {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .hero, .intro-box, .card, .secao-ebooks, .cta-final { animation: fadeUpSuave 0.55s ease-out both; }
-    footer { text-align: center; margin-top: 26px; font-size: 0.85rem; color: #8f97b0; }
+.ebook-icon {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 44px;
+  height: 44px;
+  color: rgba(240, 214, 125, 0.34);
+  pointer-events: none;
+}
 
-    @media (prefers-reduced-motion: reduce) {
-      .hero, .intro-box, .card, .secao-ebooks, .cta-final, .ebook-card, .btn-comunidade, .intro-conteudo {
-        animation: none !important;
-        transition: none !important;
-      }
+.ebook-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #f0d67d;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.ebook-card h3 { font-size: 1.05rem; color: #ffffff; margin-bottom: 10px; }
+.ebook-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; line-height: 1.5; color: #cfd4e6; }
+.ebook-card p { font-size: 0.9rem; line-height: 1.55; color: #cfd4e6; }
+
+.aviso-colaboracao {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-left: 3px solid #f0d67d;
+  background: rgba(240, 214, 125, 0.08);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #e6e8f0;
+}
+
+.cta-final { text-align: center; padding: 28px 22px; }
+.cta-frase { font-size: 1.08rem; font-weight: 600; color: #ffffff; max-width: 520px; margin: 0 auto 18px; line-height: 1.5; }
+
+.btn-comunidade {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.98rem;
+  text-decoration: none;
+  background: linear-gradient(135deg, #f0d67d, #c59b27);
+  color: #0b1020;
+  box-shadow: 0 10px 26px rgba(212, 175, 55, 0.32);
+}
+
+.btn-comunidade:hover { filter: brightness(1.06); transform: translateY(-2px); }
+.intro-box, .card, .secao-ebooks, .cta-final, .ebook-card, .btn-comunidade {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.ebook-card:hover { transform: translateY(-3px); border-color: rgba(240, 214, 125, 0.55); }
+.ebook-card:hover .ebook-icon { color: rgba(240, 214, 125, 0.65); }
+
+@keyframes fadeUpSuave {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero, .intro-box, .card, .secao-ebooks, .cta-final { animation: fadeUpSuave 0.55s ease-out both; }
+footer { position: relative; z-index: 1; text-align: center; margin-top: 26px; font-size: 0.85rem; color: #8f97b0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero, .intro-box, .card, .secao-ebooks, .cta-final, .ebook-card, .btn-comunidade, .intro-conteudo {
+    animation: none !important;
+    transition: none !important;
+  }
     }
   </style>
 </head>
 <body>
+  <body>
+  <!-- FUNDO COM ONDAS E BRILHOS DOURADOS -->
+  <svg class="bg-ondas" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="ouroOnda" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f3dc8c" stop-opacity="0" />
+        <stop offset="50%" stop-color="#f3dc8c" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#c69a28" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+
+    <!-- Ondas suaves -->
+    <path d="M-80 210 C 260 60, 560 340, 920 150 C 1180 15, 1340 160, 1540 90" fill="none" stroke="url(#ouroOnda)" stroke-width="1.4" />
+    <path d="M-60 260 C 290 110, 590 380, 950 190 C 1210 55, 1360 210, 1540 140" fill="none" stroke="url(#ouroOnda)" stroke-width="0.9" opacity="0.65" />
+    <path d="M-80 680 C 240 520, 580 820, 940 620 C 1190 480, 1340 640, 1540 540" fill="none" stroke="url(#ouroOnda)" stroke-width="1.2" opacity="0.7" />
+    <path d="M-60 730 C 280 570, 620 860, 980 665 C 1220 530, 1360 690, 1540 595" fill="none" stroke="url(#ouroOnda)" stroke-width="0.8" opacity="0.45" />
+
+    <!-- Estrelas / pontos discretos -->
+    <circle cx="180" cy="140" r="1.6" fill="#f3dc8c" opacity="0.55" />
+    <circle cx="340" cy="95" r="1.2" fill="#f3dc8c" opacity="0.4" />
+    <circle cx="1160" cy="120" r="1.8" fill="#f3dc8c" opacity="0.5" />
+    <circle cx="1290" cy="240" r="1.2" fill="#f3dc8c" opacity="0.35" />
+    <circle cx="220" cy="540" r="1.4" fill="#f3dc8c" opacity="0.35" />
+    <circle cx="1210" cy="610" r="1.6" fill="#f3dc8c" opacity="0.45" />
+    <path d="M1060 155 l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z" fill="#f3dc8c" opacity="0.45" />
+    <path d="M310 265 l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z" fill="#f3dc8c" opacity="0.35" />
+  </svg>
+
   <main class="container">
     <header class="hero">
       <img src="emblemadourado.png" alt="Emblema $HIFT LIFE" class="hero-emblema" />
@@ -199,7 +282,9 @@
       <p class="subtitulo-secao">Estamos a construir isto em conjunto. Eis os temas que já estão planeados:</p>
 
       <div class="ebook-grid">
+        <!-- E-BOOK 1 -->
         <article class="ebook-card">
+          <span class="ebook-num">01</span>
           <span class="ebook-tag">E-book 1 • Em preparação</span>
           <h3>A Mente: Biologia e Psicologia</h3>
           <ul>
@@ -207,9 +292,16 @@
             <li><strong>Motivação e ação:</strong> dopamina, ambiente, disciplina e armadilhas das redes sociais.</li>
             <li><strong>Relações e limites:</strong> contágio social, comunicação assertiva e dizer "não".</li>
           </ul>
+          <svg class="ebook-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 14a6 6 0 0 0-6 6c0 1.2.4 2.3 1 3.2A5.5 5.5 0 0 0 11 28a5.5 5.5 0 0 0 5.5 5.5H22V14h-4Z" />
+            <path d="M30 14a6 6 0 0 1 6 6c0 1.2-.4 2.3-1 3.2A5.5 5.5 0 0 1 37 28a5.5 5.5 0 0 1-5.5 5.5H26V14h4Z" />
+            <path d="M24 11v26" />
+          </svg>
         </article>
 
+        <!-- E-BOOK 2 -->
         <article class="ebook-card">
+          <span class="ebook-num">02</span>
           <span class="ebook-tag">E-book 2 • Em preparação</span>
           <h3>Estética e Longevidade</h3>
           <ul>
@@ -217,9 +309,17 @@
             <li><strong>Treino e corpo:</strong> biotipos, conexão mente-músculo e movimento sem tempo.</li>
             <li><strong>Cuidados pessoais:</strong> rotina prática, glow-up, dermatologia e apresentação.</li>
           </ul>
+          <svg class="ebook-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M24 38V16" />
+            <path d="M24 26c-7 0-12-5-12-12 7 0 12 5 12 12Z" />
+            <path d="M24 22c7 0 12-5 12-12-7 0-12 5-12 12Z" />
+            <path d="M18 38h12" />
+          </svg>
         </article>
 
+        <!-- E-BOOK 3 -->
         <article class="ebook-card">
+          <span class="ebook-num">03</span>
           <span class="ebook-tag">E-book 3 • Em preparação</span>
           <h3>Finanças e Património</h3>
           <ul>
@@ -227,12 +327,26 @@
             <li><strong>Segurança e futuro:</strong> fundo de emergência, juros compostos e movimento FIRE.</li>
             <li><strong>Investimento passivo:</strong> ETFs, indexação global (DCA) e o valor do conhecimento.</li>
           </ul>
+          <svg class="ebook-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <ellipse cx="18" cy="30" rx="6" ry="2.6" />
+            <path d="M12 30v5c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6v-5" />
+            <ellipse cx="30" cy="24" rx="6" ry="2.6" />
+            <path d="M24 24v11c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6V24" />
+            <path d="M13 20l8-8 6 6 9-9" />
+            <path d="M31 9h5v5" />
+          </svg>
         </article>
 
+        <!-- E-BOOK 4 -->
         <article class="ebook-card ebook-destaque">
+          <span class="ebook-num">04</span>
           <span class="ebook-tag">E-book 4 • Em reflexão</span>
           <h3>Negócios Digitais</h3>
           <p>Ainda em aberto para refletir o caminho real da nossa comunidade. Vamos desenhar este volume juntos com base no que realmente funciona hoje em dia.</p>
+          <svg class="ebook-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="24" cy="24" r="11" stroke-dasharray="3 3" />
+            <path d="M24 17v7l5 3" />
+          </svg>
         </article>
       </div>
 
@@ -243,7 +357,7 @@
 
     <section class="cta-final">
       <p class="cta-frase">Não tenhas medo nem hesites em partilhar os teus pensamentos e ideias connosco. Iremos resolvê-los em conjunto!</p>
-      <a href="https://t.me/+wgTKQ-Jp61FmMTU0" target="_blank" rel="noopener" class="btn-comunidade">Entrar no grupo do Telegram</a>
+      <a href="https://t.me/+TEU_LINK_ATUAL" target="_blank" rel="noopener" class="btn-comunidade">Entrar no grupo do Telegram</a>
     </section>
 
     <footer>$HIFT LIFE — Comunidade & Ferramentas</footer>
